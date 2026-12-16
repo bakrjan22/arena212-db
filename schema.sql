@@ -25,7 +25,7 @@ create table tournois (
     date_tournoi date NOT NULL,
     prize_pool DECIMAL(10,2) NOT NULL DEFAULT 0 CHECK(prize_pool >= 0),
     statut enum('a_venir','en_cours','termine') DEFAULT 'a_venir',
-    FOREIGN KEY (jeu_id) REFERENCES jeux(id)
+    FOREIGN KEY (jeu_id) REFERENCES jeux(id) ON DELETE CASCADE
 );
 create table inscriptions (
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -34,8 +34,8 @@ create table inscriptions (
     date_inscription datetime DEFAULT CURRENT_TIMESTAMP,
     classement int CHECK(classement > 0),
     points INT NOT NULL DEFAULT 0 CHECK (points >= 0),
-    FOREIGN KEY (joueur_id) REFERENCES joueurs(id),
-    FOREIGN KEY (tournoi_id) REFERENCES tournois(id),
+    FOREIGN KEY (joueur_id) REFERENCES joueurs(id) ON DELETE CASCADE,
+    FOREIGN KEY (tournoi_id) REFERENCES tournois(id) ON DELETE CASCADE,
     UNIQUE (joueur_id, tournoi_id)
 );
 
